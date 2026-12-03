@@ -97,7 +97,9 @@ def _internal(text, allow=()):
         if w in text:
             hits.append(w)
     # 「3 / 4」形式の通し番号
-    if "seq" not in allow and re.search(r"\d\s*/\s*\d", text):
+    # 日付（12/29～1/3 のような月/日）は通し番号ではないので先に除く（2026-12-03 菅井様指定の文言「年末年始のお休みは、12/29～1/3です。」）
+    seq_text = re.sub(r"\d{1,2}/\d{1,2}\s*[～〜~\-]\s*\d{1,2}/\d{1,2}", "", text)
+    if "seq" not in allow and re.search(r"\d\s*/\s*\d", seq_text):
         hits.append("連番（n / n）")
     # 「DAY 03」形式。例外は設けない（2026-09-02 に表紙から全廃）
     if re.search(r"DAY\s*\d", text, re.I):
