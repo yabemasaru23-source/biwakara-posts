@@ -62,6 +62,17 @@ h2::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--
 
 .hero{display:flex;flex-direction:column;gap:18px}
 .hero img{width:100%;height:auto;display:block;border-radius:var(--radius);box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.banner{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  min-height:clamp(210px,30vw,330px);display:flex;align-items:flex-end;
+  background:#3b3324 center/cover no-repeat}
+.banner::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(38,30,16,.86) 0%,rgba(38,30,16,.58) 48%,rgba(38,30,16,.12) 100%)}
+.banner .in{position:relative;padding:clamp(20px,4vw,40px);color:#FFFDF8;display:flex;flex-direction:column;gap:10px;max-width:640px}
+.banner .kick{font-family:"Roboto Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;color:#F4C76B}
+.banner h1{color:#FFFDF8;font-size:clamp(25px,4.2vw,40px);line-height:1.3}
+.banner .sub{font-size:clamp(13px,1.6vw,15px);line-height:1.8;color:rgba(255,253,248,.9)}
+.banner .org{font-size:12px;color:rgba(255,253,248,.72);margin-top:4px}
 .logobar{display:flex;align-items:center}
 .logobar img{height:46px;width:auto;display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logobar img{
@@ -1420,18 +1431,26 @@ dialog img{width:100%;height:auto;border-radius:18px;display:block}
   function view() {
     return '' +
       '<header class="hero">' +
-        (DATA.logo ? '<div class="logobar"><img src="' + DATA.logo + '" alt="びわから基金"></div>' : '') +
-        (DATA.images.hero
-          ? '<img src="' + DATA.images.hero + '" alt="みんなのびわから基金プロジェクト">'
-          : '<h1>みんなのびわから基金プロジェクト</h1>') +
+        '<div class="topbar">' +
+          (DATA.logo ? '<div class="logobar"><img src="' + DATA.logo + '" alt="びわから基金"></div>' : '<span></span>') +
+          '<div class="accounts">' +
+            '<a class="acct" href="https://x.com/biwakara_fund" target="_blank" rel="noopener"><span class="dot"></span><b>X</b><span class="handle">@biwakara_fund</span></a>' +
+            '<a class="acct" href="https://www.instagram.com/biwakara_fund/" target="_blank" rel="noopener"><span class="dot"></span><b>Instagram</b><span class="handle">@biwakara_fund</span></a>' +
+            '<a class="acct" href="https://biwa.site/" target="_blank" rel="noopener"><b>公式サイト</b><span class="handle">biwa.site</span></a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="banner"' + (DATA.images.hero_bg ? ' style="background-image:url(' + DATA.images.hero_bg + ')"' : '') + '>' +
+          '<div class="in">' +
+            '<span class="kick">POST DESK</span>' +
+            '<h1>みんなのびわから基金<br>投稿デスク</h1>' +
+            '<p class="sub">「親亡き後」の不安を日本からなくす<br>長崎から 10,000人の応援団をつくります</p>' +
+            '<span class="org">社会福祉法人 出島福祉村</span>' +
+          '</div>' +
+        '</div>' +
         '<p class="lede">これから出す投稿を、みんなで先に見て、選んで、直していく場所です。' +
         '出したあとは数字を書き込んで、次に活かします。' +
         'この画面が自動で投稿することはありません。投稿ボタンを押すのは人です。</p>' +
-        '<div class="accounts">' +
-          '<a class="acct" href="https://x.com/biwakara_fund" target="_blank" rel="noopener"><span class="dot"></span><b>X</b><span class="handle">@biwakara_fund</span></a>' +
-          '<a class="acct" href="https://www.instagram.com/biwakara_fund/" target="_blank" rel="noopener"><span class="dot"></span><b>Instagram</b><span class="handle">@biwakara_fund</span></a>' +
-          '<a class="acct" href="https://biwa.site/" target="_blank" rel="noopener"><b>公式サイト</b><span class="handle">biwa.site</span></a>' +
-        '</div>' + saveBar() +
+        saveBar() +
       '</header>' +
       progressStrip() +
       tiles() +

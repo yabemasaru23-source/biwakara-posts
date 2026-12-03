@@ -46,12 +46,24 @@ def main():
             im = im.resize((320, 320), Image.LANCZOS)
         elif name in slides:          # カルーセルの中身は下見用なので小さくてよい
             im = im.resize((480, 480), Image.LANCZOS)
-        elif im.width > 800:          # 表紙も下見用は 800px で足りる（2026-11-26 Artifact が 17MB になったため。原寸は images/ にある）
+        elif im.width > 800 and im.width == im.height:   # 正方形の表紙だけ 800px に（2026-12-03 横長の hero まで正方形にして伸びたのを修正）
             im = im.resize((800, 800), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=72, optimize=True)
         b = base64.b64encode(buf.getvalue()).decode("ascii")
         images[name] = "data:image/jpeg;base64," + b
+
+    # ヘッダーの背景写真（文字は HTML で重ねる。2026-12-03 デザイン変更）
+    hb = os.path.join(HERE, "src", "farm01.jpg")
+    if os.path.exists(hb):
+        im = Image.open(hb).convert("RGB")
+        w, h = im.size
+        th = int(w * 520 / 1600)
+        top = max(0, (h - th) // 2)
+        im = im.crop((0, top, w, top + th)).resize((1600, 520), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=74, optimize=True)
+        images["hero_bg"] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
     # ヘッダーのロゴ（2026-10-03 本人「各サイトにロゴとか入れてください」）。透過PNGのまま埋め込む
     logo = ""
